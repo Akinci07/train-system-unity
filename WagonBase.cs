@@ -4,15 +4,14 @@ using UnityEngine;
 
 public class WagonBase : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public TrainSplineFollower train;
+    public float offset;
 
-    // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
-        
+        float dist = train.distance - offset;
+
+        transform.position = train.GetPosition(dist);
+        transform.rotation = train.GetRotation(dist);
     }
 }
